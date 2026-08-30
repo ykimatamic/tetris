@@ -1,0 +1,87 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  overflow: hidden;
+  background-color: #0a0a0a;
+  touch-action: manipulation;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+:root {
+  /* Desktop default: 30px cells */
+  --cell-size: 30px;
+  --board-width: calc(var(--cell-size) * 10);
+  --board-height: calc(var(--cell-size) * 20);
+  --preview-size: 24px;
+  /* Desktop controls: 60px x 50px */
+  --ctrl-btn: 60px;
+  --ctrl-btn-h: 50px;
+  --ctrl-width: 198px;
+  --ctrl-gap: 6px;
+}
+
+/* ============ Mobile / portrait layouts ============ */
+@media (max-width: 820px) {
+  :root {
+    /* Scale cells with viewport width. 10 cols + borders fit within ~94vw */
+    --cell-size: min(calc((100vw - 12px) / 10), 30px);
+    --preview-size: calc(var(--cell-size) * 0.8);
+    /* Larger touch buttons */
+    --ctrl-btn: calc(var(--cell-size) * 2.2);
+    --ctrl-btn-h: calc(var(--cell-size) * 1.9);
+    --ctrl-width: 100%;
+    --ctrl-gap: 8px;
+  }
+}
+
+@media (max-width: 820px) {
+  .controls-desktop {
+    display: none !important;
+  }
+  .controls-mobile {
+    width: 100%;
+  }
+}
+
+@media (min-width: 821px) {
+  .controls-mobile {
+    display: none !important;
+  }
+}
+
+/* Portrait mobile layout switches */
+@media (max-width: 820px) {
+  .app-root {
+    justify-content: flex-start !important;
+    padding: 12px 0 16px;
+  }
+  .game-screen-landscape {
+    display: none !important;
+  }
+  .game-screen-portrait {
+    display: flex !important;
+  }
+}
+
+@media (min-width: 821px) {
+  .game-screen-landscape {
+    display: flex !important;
+  }
+  .game-screen-portrait {
+    display: none !important;
+  }
+}
+
+
